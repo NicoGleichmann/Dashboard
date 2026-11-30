@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <!-- Nur eigene Dateien + die zwei Datenquellen (Open-Meteo, eigene Google-Apps-Script-Brücke). Keine Tracker, keine CDNs. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0d0b0a">
+  <title>Schreibtisch-Dashboard</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/theme-bento.css">
+  <script src="core/boot.js"></script>
+</head>
+<body>
+  <main id="buehne" class="buehne"></main>
+  <noscript>Dieses Dashboard braucht JavaScript.</noscript>
+  <script src="core/util.js"></script>
+  <script src="core/store.js"></script>
+  <script src="core/bridge.js"></script>
+  <script src="core/watchdog.js"></script>
+  <script src="core/wakelock.js"></script>
+  <script src="core/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "_hinweis": "Nur öffentliche Werte! Keine Links, Tokens oder Kalender-Adressen hier eintragen – die gehören in setup.html (bleiben im Browser).",
+  "version": 1,
+  "sprache": "de-DE",
+  "zeitzone": "Europe/Berlin",
+  "rotation": { "sekunden": 30, "uebergangMs": 700 },
+  "neuladen": { "naechtlichUm": "03:30", "watchdogSekunden": 120, "maxNeuladenProStunde": 4 },
+  "einbrennschutz": { "minuten": 10, "pixel": 4 },
+  "ort": { "name": "Bad Salzungen", "lat": 50.8117, "lon": 10.2339 },
+  "bruecke": { "aktualisierungSekunden": 60 },
+
+  "module": {
+    "countdown": { "titel": "Tage bis zum Abitur", "datum": "2027-05-03", "start": "2025-09-01" },
+    "finnish":   { "quelle": "data/finnish.json" },
+    "weather":   { "aktualisierungMinuten": 15 },
+    "budget":    { "waehrung": "EUR" }
+  },
+
+  "seiten": [
+    {
+      "id": "heute", "titel": "Heute",
+      "raster": { "spalten": "1fr 1fr 1fr 1fr", "zeilen": "18.75rem 1fr 1fr" },
+      "kacheln": [
+        { "modul": "clock",     "bereich": "1 / 1 / 2 / 3" },
+        { "modul": "weather",   "bereich": "1 / 3 / 2 / 4", "ansicht": "jetzt" },
+        { "modul": "countdown", "bereich": "1 / 4 / 2 / 5" },
+        { "modul": "calendar",  "bereich": "2 / 1 / 4 / 3", "ansicht": "demnaechst" },
+        { "modul": "tasks",     "bereich": "2 / 3 / 4 / 4" },
+        { "modul": "finnish",   "bereich": "2 / 4 / 3 / 5" },
+        { "modul": "budget",    "bereich": "3 / 4 / 4 / 5", "ansicht": "uebrig" }
+      ]
+    },
+    {
+      "id": "geld", "titel": "Geld",
+      "raster": { "spalten": "1fr 1fr 1fr 1fr", "zeilen": "14.375rem 1fr 1fr" },
+      "kacheln": [
+        { "modul": "budget", "bereich": "1 / 1 / 2 / 2", "ansicht": "kontostand" },
+        { "modul": "budget", "bereich": "1 / 2 / 2 / 3", "ansicht": "einnahmen" },
+        { "modul": "budget", "bereich": "1 / 3 / 2 / 4", "ansicht": "ausgaben" },
+        { "modul": "budget", "bereich": "1 / 4 / 2 / 5", "ansicht": "sparquote" },
+        { "modul": "budget", "bereich": "2 / 1 / 4 / 3", "ansicht": "verlauf" },
+        { "modul": "budget", "bereich": "2 / 3 / 4 / 4", "ansicht": "kategorien" },
+        { "modul": "budget", "bereich": "2 / 4 / 3 / 5", "ansicht": "sparziele" },
+        { "modul": "budget", "bereich": "3 / 4 / 4 / 5", "ansicht": "buchungen" }
+      ]
+    },
+    {
+      "id": "woche", "titel": "Woche",
+      "raster": { "spalten": "1fr 1fr 1fr 1fr", "zeilen": "15rem 1fr" },
+      "kacheln": [
+        { "modul": "weather",  "bereich": "1 / 1 / 2 / 5", "ansicht": "woche" },
+        { "modul": "calendar", "bereich": "2 / 1 / 3 / 4", "ansicht": "woche" },
+        { "modul": "tasks",    "bereich": "2 / 4 / 3 / 5", "ansicht": "faellig" }
+      ]
+    }
+  ]
+}

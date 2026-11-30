@@ -1,0 +1,124 @@
+/* Variante B „Bento“ in Orange-Gold. Alle Farben als Variablen – zum Anpassen nur hier ändern. */
+:root {
+  --bg: #0d0b0a;
+  --text: #f3eee9;
+  --muted: #a89d94;
+  --leise: #7c736c;
+  --akzent: #ff9a4d;      /* Orange */
+  --gold: #ffb04d;        /* Gold */
+  --gold-hell: #ffc978;
+  --verlauf: linear-gradient(90deg, #ff6a1f, #ffb04d);
+  --plus: #7be3a4;
+  --minus: #ff9f7a;
+  --kachel: rgba(255, 255, 255, .045);
+  --rand: rgba(255, 255, 255, .09);
+  --linie: rgba(255, 255, 255, .07);
+  --pager: #3a332e;
+}
+body {
+  background:
+    radial-gradient(62.5rem 43.75rem at 90% 0%, rgba(255, 120, 40, .17), transparent 70%),
+    radial-gradient(56rem 50rem at 0% 100%, rgba(255, 150, 60, .08), transparent 70%),
+    var(--bg);
+}
+
+/* ---- Kacheln ---- */
+.kachel { background: var(--kachel); border: .09375rem solid var(--rand); border-radius: 1.75rem; padding: 1.875rem 2.25rem; }
+.k-kopf { color: var(--muted); font-weight: 500; }
+.ist-veraltet .k-kopf::after { content: " ·"; color: var(--akzent); }
+.spur { height: .625rem; background: var(--linie); border-radius: .3125rem; overflow: hidden; margin-top: .625rem; }
+.spur i { display: block; height: 100%; background: var(--verlauf); border-radius: .3125rem; transition: width .8s ease; }
+.spur.dick { height: .875rem; }
+.plus { color: var(--plus); } .minus { color: var(--minus); } .gold { color: var(--gold); } .akzent { color: var(--akzent); }
+
+/* ---- Uhr ---- */
+.m-clock .uhr-zeit { font-size: 10.625rem; font-weight: 300; letter-spacing: -.03em; line-height: 1; margin-top: .875rem; }
+.m-clock .uhr-gruss { font-size: var(--t-s); color: var(--muted); font-weight: 500; }
+.m-clock .uhr-datum { position: absolute; right: 2.25rem; top: 1.875rem; text-align: right; font-size: 2rem; color: #e2d8cd; }
+.m-clock .uhr-datum div:first-child { color: var(--muted); font-size: var(--t-s); }
+.m-clock .uhr-welle { position: absolute; right: 1.875rem; bottom: 1.625rem; width: 18.75rem; height: 4.375rem; }
+
+/* ---- Wetter ---- */
+.m-weather .wetter-temp { font-size: 6.875rem; font-weight: 300; line-height: 1; margin-top: .75rem; }
+.m-weather .wetter-text { font-size: var(--t-s); color: #e2d8cd; margin-top: .5rem; }
+.m-weather .wetter-zusatz { font-size: var(--t-min); color: var(--muted); margin-top: .25rem; }
+.m-weather .wetter-icon { position: absolute; right: 1.75rem; top: 3.75rem; width: 7.5rem; height: 6.875rem; }
+.wetter-woche { display: grid; grid-template-columns: repeat(7, 1fr); height: 100%; align-items: center; }
+.ww-tag { text-align: center; padding: 0 .5rem; border-left: .09375rem solid var(--linie); }
+.ww-tag:first-child { border-left: 0; }
+.ww-tag.heute .ww-name { color: var(--gold); }
+.ww-name { font-size: var(--t-s); color: var(--muted); font-weight: 500; }
+.ww-icon { width: 4.5rem; height: 4.125rem; margin: .375rem auto 0; display: block; }
+.ww-temp { font-size: var(--t-m); margin-top: .25rem; }
+.ww-temp span { color: var(--muted); }
+.ww-regen { font-size: var(--t-min); color: var(--akzent); min-height: 2.2rem; }
+
+/* ---- Countdown ---- */
+.m-countdown { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.cd-ring { position: relative; width: 11.875rem; height: 11.875rem; }
+.cd-ring svg { width: 100%; height: 100%; }
+.cd-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4rem; font-weight: 400; }
+.cd-text { font-size: var(--t-s); color: var(--muted); margin-top: .5rem; text-align: center; font-weight: 500; }
+
+/* ---- Finnisch ---- */
+.fi-wort { font-size: 5.75rem; font-weight: 600; margin-top: 1rem; letter-spacing: -.01em; line-height: 1.1; color: var(--gold-hell); }
+.fi-de { font-size: var(--t-m); color: #e2d8cd; margin-top: .375rem; }
+
+/* ---- Termine ---- */
+.kal-liste { list-style: none; margin-top: .75rem; }
+.kal-liste li { display: grid; grid-template-columns: 8.5rem 1fr auto; align-items: center; gap: 1.5rem; padding: 1.125rem 0; border-bottom: .09375rem solid var(--linie); font-size: var(--t-l); }
+.kal-liste li.kal-tag { display: block; font-size: var(--t-s); color: var(--muted); padding: 1.25rem 0 .5rem; border-bottom: 0; }
+.kal-liste li.kal-leer { display: block; font-size: var(--t-m); color: var(--muted); }
+.kal-zeit { font-size: 2.25rem; color: var(--gold); }
+.kal-termin.laeuft .kal-zeit { color: var(--akzent); font-weight: 600; }
+.kal-termin.laeuft .kal-titel { color: #fff; }
+.kal-punkt { width: 1rem; height: 1rem; border-radius: 50%; background: var(--akzent); }
+.kal-woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; margin-top: 1rem; height: calc(100% - 3.5rem); }
+.kw-spalte { min-width: 0; border-top: .1875rem solid var(--linie); padding-top: .75rem; }
+.kw-spalte.heute { border-top-color: var(--gold); }
+.kw-kopf { font-size: var(--t-s); color: var(--muted); font-weight: 500; margin-bottom: .5rem; }
+.kw-spalte.heute .kw-kopf { color: var(--gold); }
+.kw-termin { padding: .5rem 0; border-bottom: .09375rem solid var(--linie); }
+.kw-zeit { font-size: var(--t-min); color: var(--gold); }
+.kw-titel { font-size: var(--t-min); white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; line-height: 1.2; }
+.kw-mehr, .kw-leer { font-size: var(--t-min); color: var(--leise); padding-top: .5rem; }
+
+/* ---- Aufgaben ---- */
+.auf-liste { list-style: none; margin-top: 1rem; }
+.auf-liste li { display: flex; gap: 1.25rem; align-items: center; font-size: var(--t-m); padding: .75rem 0; min-width: 0; }
+.auf-chk { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; border: .1875rem solid #6b5f55; display: grid; place-items: center; transition: background .4s, border-color .4s; }
+.auf-chk.an { background: var(--gold); border-color: var(--gold); }
+.auf-chk svg { width: 1.375rem; height: 1.375rem; }
+.auf-liste li.erledigt span { color: var(--leise); text-decoration: line-through; }
+.auf-mehr { color: var(--leise); font-size: var(--t-s); }
+.auf-fortschritt { position: absolute; left: 2.25rem; right: 2.25rem; bottom: 2.125rem; font-size: var(--t-s); color: var(--muted); }
+.auf-faellig { list-style: none; margin-top: 1rem; }
+.auf-faellig li { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--t-s); padding: .7rem 0; border-bottom: .09375rem solid var(--linie); min-width: 0; }
+.auf-faellig li.auf-mehr { border: 0; }
+.auf-datum { color: var(--muted); white-space: nowrap; font-size: var(--t-min); }
+.auf-faellig li.heute .auf-datum { color: var(--gold); }
+.auf-faellig li.ueberfaellig .auf-datum { color: var(--minus); }
+
+/* ---- Budget ---- */
+.bu-wert { font-size: var(--t-xl); font-weight: 400; margin-top: 1rem; letter-spacing: -.01em; line-height: 1.1; }
+.a-uebrig .bu-wert { font-size: 5.25rem; }
+.bu-zusatz { font-size: var(--t-s); color: var(--muted); margin-top: .25rem; }
+.bu-zusatz.akzent { color: var(--akzent); }
+.kachel.bu-karte {
+  background:
+    radial-gradient(26rem 16rem at 110% -10%, rgba(255, 122, 40, .42), transparent 70%),
+    radial-gradient(19rem 12.5rem at -10% 120%, rgba(255, 80, 20, .22), transparent 70%),
+    var(--kachel);
+}
+.a-uebrig { background: radial-gradient(30rem 20rem at 100% 100%, rgba(255, 140, 50, .12), transparent 70%), var(--kachel); }
+.bu-diagramm-feld { position: absolute; left: 2.25rem; right: 2.25rem; bottom: 1.875rem; }
+.bu-diagramm { display: block; }
+.bu-kat { list-style: none; margin-top: 1rem; }
+.bu-kat li { font-size: 2rem; padding: .6rem 0; }
+.bu-zeile { display: flex; justify-content: space-between; gap: 1rem; font-size: 2rem; }
+.bu-ziel { margin-top: 1.25rem; }
+.bu-buchungen { list-style: none; margin-top: .75rem; }
+.bu-buchungen li { display: flex; justify-content: space-between; gap: 1rem; font-size: var(--t-s); padding: .625rem 0; border-bottom: .09375rem solid var(--linie); }
+
+/* ---- Fuß ---- */
+.ist-offline .fuss-status { color: var(--akzent); }

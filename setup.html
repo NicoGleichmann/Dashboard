@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Dashboard – Einrichtung</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/setup.css">
+</head>
+<body>
+<main>
+  <h1>Einrichtung</h1>
+  <p class="info">Alles hier wird <strong>nur im Browser dieses Geräts</strong> gespeichert (localStorage). Nichts davon landet im Repo oder auf GitHub. Auf jedem Gerät (Laptop, später Fernseher) einmal einrichten.</p>
+
+  <section>
+    <h2>1 · Brücke (Google Kalender, Notion, budget.json)</h2>
+    <p>Web-App-URL deines Apps Scripts (endet auf <code>/exec</code>) und das Token, das du dort in den Skripteigenschaften als <code>TOKEN</code> gesetzt hast. Anleitung: README, Abschnitt „Brücke einrichten“.</p>
+    <label>Web-App-URL <input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" spellcheck="false"></label>
+    <label>Token <input id="token" type="password" autocomplete="off" spellcheck="false"></label>
+    <div class="knoepfe">
+      <button id="speichern">Speichern</button>
+      <button id="testen" class="zweit">Verbindung testen</button>
+      <button id="link" class="zweit">Einrichtungslink kopieren</button>
+      <button id="entfernen" class="gefahr">Entfernen</button>
+    </div>
+    <p id="bruecke-status" class="status" role="status"></p>
+  </section>
+
+  <section>
+    <h2>2 · Budget-Datei lokal importieren (Ausweichweg)</h2>
+    <p>Nur nötig, wenn das Budget <em>nicht</em> über die Brücke aus Google Drive kommt. Format: <code>data/budget.beispiel.json</code>. Liefert die Brücke ein Budget, hat dieses Vorrang.</p>
+    <input id="datei" type="file" accept="application/json,.json">
+    <div class="knoepfe"><button id="budget-entfernen" class="gefahr">Import entfernen</button></div>
+    <p id="budget-status" class="status" role="status"></p>
+  </section>
+
+  <section>
+    <h2>3 · Wartung</h2>
+    <div class="knoepfe">
+      <button id="cache" class="zweit">Zwischengespeicherte Daten löschen</button>
+      <a class="knopf" href="index.html">Zum Dashboard</a>
+      <a class="knopf zweit" href="index.html?demo">Demo ansehen</a>
+    </div>
+    <h3>Letzte automatische Neustarts</h3>
+    <ul id="neustarts"></ul>
+  </section>
+</main>
+<script src="core/util.js"></script>
+<script src="core/store.js"></script>
+<script src="core/bridge.js"></script>
+<script src="core/setup.js"></script>
+</body>
+</html>

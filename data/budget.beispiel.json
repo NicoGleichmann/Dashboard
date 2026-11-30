@@ -1,0 +1,24 @@
+{
+  "_hinweis": "VORLAGE mit erfundenen Zahlen. Die echte Datei heißt budget.json und gehört NICHT ins Repo, sondern in dein Google Drive (oder wird in setup.html importiert).",
+  "stand": "2026-11-28T21:04:00",
+  "waehrung": "EUR",
+  "monatsbudget": 1200,
+  "konto": {
+    "stand": 2340,
+    "verlauf": [
+      { "monat": "2026-06", "stand": 1620 },
+      { "monat": "2026-07", "stand": 1780 },
+      { "monat": "2026-08", "stand": 1700 },
+      { "monat": "2026-09", "stand": 1950 },
+      { "monat": "2026-10", "stand": 2085 },
+      { "monat": "2026-11", "stand": 2340 }
+    ]
+  },
+  "buchungen": [
+    { "datum": "2026-11-28", "text": "Nebenjob", "betrag": 300, "kategorie": "Einnahmen" },
+    { "datum": "2026-11-27", "text": "REWE", "betrag": -38.4, "kategorie": "Lebensmittel" }
+  ],
+  "sparziele": [
+    { "name": "Führerschein", "ist": 1240, "ziel": 2000 }
+  ]
+}

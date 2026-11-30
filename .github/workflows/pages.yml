@@ -1,0 +1,43 @@
+# Veröffentlicht NUR die öffentlichen App-Dateien auf GitHub Pages.
+# Vorher läuft der Secret-Check – findet er Zugangsdaten oder private Dateien, wird nichts veröffentlicht.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main, claude/jolly-faraday-lab22c]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret-Check
+        run: bash tools/secret-check.sh
+      - name: Öffentliche Dateien zusammenstellen
+        run: |
+          mkdir _site
+          cp index.html setup.html config.json sw.js manifest.webmanifest _site/
+          cp -r core modules styles assets _site/
+          mkdir -p _site/data/demo
+          cp data/finnish.json data/budget.beispiel.json _site/data/
+          cp data/demo/demo.json _site/data/demo/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
