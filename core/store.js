@@ -32,6 +32,8 @@
     setzen: function (quelle, ok, zeit) { status[quelle] = { ok: ok, zeit: zeit || null }; hoerer.forEach(function (f) { f(); }); },
     alle: function () { return status; },
     beiAenderung: function (f) { hoerer.push(f); },
+    /** Liste der fehlgeschlagenen Quellen [{name, zeit}] */
+    fehlgeschlagen: function () { var l = []; for (var k in status) if (!status[k].ok) l.push({ name: k, zeit: status[k].zeit }); return l; },
     /** null wenn alles ok, sonst ältester Stand der fehlgeschlagenen Quellen */
     offlineSeit: function () {
       var min = null, fehler = false;
@@ -44,15 +46,17 @@
    * Datenquelle mit Cache: ruft laden() auf; bei Fehler kommt der letzte Stand aus dem Cache.
    * Ergebnis: { daten, zeit, frisch: bool }
    */
-  DB.mitCache = function (schluessel, laden) {
+  DB.mitCache = function (schluessel, laden, pruefen) {
     return Promise.resolve().then(laden).then(function (daten) {
+      // Unerwartete Antworten nie in den Zwischenspeicher – sonst wäre der letzte gute Stand verloren
+      if (pruefen && !pruefen(daten)) throw new Error("Ungültige Daten von " + schluessel);
       DB.speicher.merken(schluessel, daten);
       DB.status.setzen(schluessel, true, Date.now());
       return { daten: daten, zeit: Date.now(), frisch: true };
     }).catch(function (err) {
       var c = DB.speicher.cache(schluessel);
       DB.status.setzen(schluessel, false, c ? c.zeit : null);
-      if (c) return { daten: c.daten, zeit: c.zeit, frisch: false, fehler: String(err && err.message || err) };
+      if (c && (!pruefen || pruefen(c.daten))) return { daten: c.daten, zeit: c.zeit, frisch: false, fehler: String(err && err.message || err) };
       throw err;
     });
   };

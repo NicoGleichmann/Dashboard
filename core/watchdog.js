@@ -26,9 +26,10 @@
       var stunde = Date.now() - 3600e3;
       var log = protokoll().filter(function (e) { return e.zeit > stunde; });
       if (log.length >= cfg.maxNeuladenProStunde) {
-        // Zu viele Neustarts: nicht weiter schleifen, Hinweis zeigen, in 15 min erneut versuchen
-        DB.melde && DB.melde("Fehler: " + grund + " – automatischer Neustart pausiert");
-        geplant = setTimeout(function () { geplant = null; DB.speicher.schreiben(LOG, []); W.neuladen(grund, 0); }, 15 * 60e3);
+        // Zu viele Neustarts in der letzten Stunde: pausieren, Hinweis dauerhaft zeigen,
+        // in 15 min erneut prüfen. Das Protokoll wird NICHT geleert → wirklich höchstens N pro Stunde.
+        DB.melde && DB.melde("Fehler: " + grund + " – Neustart pausiert (zu viele Neustarts)", true);
+        geplant = setTimeout(function () { geplant = null; W.neuladen(grund, 0); }, 15 * 60e3);
         return;
       }
       geplant = setTimeout(function () {
@@ -49,7 +50,15 @@
 
     start: function (c) {
       for (var k in c) cfg[k] = c[k];
-      window.addEventListener("error", function (e) { W.fehler(e.error || e.message, "Unbehandelter Fehler"); });
+      window.addEventListener("error", function (e) {
+        // Fehler in einer Moduldatei betreffen nur deren Kachel → kein Neustart des ganzen Dashboards
+        if (e.filename && /\/modules\/[^/]+\.js/.test(e.filename)) {
+          if (window.console) console.error("[Modul]", e.message, e.filename);
+          DB.melde && DB.melde("Fehler in " + e.filename.split("/").pop() + ": " + e.message, true);
+          return;
+        }
+        W.fehler(e.error || e.message, "Unbehandelter Fehler");
+      });
       window.addEventListener("unhandledrejection", function (e) { W.fehler(e.reason, "Unbehandeltes Promise"); });
 
       (function frame() { letzterFrame = Date.now(); requestAnimationFrame(frame); })();

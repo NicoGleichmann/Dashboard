@@ -18,21 +18,23 @@
     });
   }
 
-  DB.melde = function (text) {
+  /** Meldung unten rechts; dauerhaft=true bleibt stehen (z. B. pausierter Neustart) */
+  DB.melde = function (text, dauerhaft) {
     if (!fussMeldung) return;
     fussMeldung.textContent = text;
     clearTimeout(meldungTimer);
-    meldungTimer = setTimeout(function () { fussMeldung.textContent = ""; }, 20000);
+    if (!dauerhaft) meldungTimer = setTimeout(function () { fussMeldung.textContent = ""; }, 20000);
   };
+  var QUELL_NAMEN = { wetter: "Wetter", bruecke: "Private Daten", "bruecke-demo": "Demo-Daten", finnisch: "Wortliste", config: "Einstellungen" };
 
   DB.statusAnzeigen = function () {
     if (!fussStatus) return;
     var teile = [];
-    var off = DB.status.offlineSeit();
-    if (!navigator.onLine || off) {
-      teile.push(off && off.zeit ? "Offline · Stand " + DB.uhrzeit(new Date(off.zeit)) : "Offline");
-      document.documentElement.classList.add("ist-offline");
-    } else document.documentElement.classList.remove("ist-offline");
+    var off = DB.status.offlineSeit(), fehl = DB.status.fehlgeschlagen();
+    var stand = off && off.zeit ? " · Stand " + DB.uhrzeit(new Date(off.zeit)) : "";
+    if (!navigator.onLine) teile.push("Offline" + stand);
+    else if (fehl.length) teile.push("Nicht erreichbar: " + fehl.map(function (f) { return QUELL_NAMEN[f.name] || f.name; }).join(", ") + stand);
+    document.documentElement.classList.toggle("ist-offline", !navigator.onLine || fehl.length > 0);
     if (DB.bruecke.demo()) teile.push("Demo-Daten");
     else if (!DB.bruecke.eingerichtet() && !DB.bruecke.budgetImport()) teile.push("Private Daten: setup.html");
     if (DB.wach && DB.wach.art === "keine") teile.push("Bildschirm-Sperre aus – einmal klicken");
@@ -49,16 +51,20 @@
         cfg: cfg, modulCfg: (cfg.module && cfg.module[k.modul]) || {},
         stand: erg ? erg.zeit : null, frisch: erg ? erg.frisch : true
       });
-      k.el.classList.toggle("ist-veraltet", !!(erg && !erg.frisch));
+      var veraltet = !!(erg && !erg.frisch);
+      k.el.classList.toggle("ist-veraltet", veraltet);
+      var kopf = k.el.querySelector(".k-kopf");
+      if (veraltet && kopf && !kopf.querySelector(".k-alt")) kopf.appendChild(DB.h("span", { class: "k-alt" }, "Stand " + DB.uhrzeit(new Date(erg.zeit))));
     } catch (e) {
-      DB.hinweis(k.el, k.modul, "Anzeigefehler: " + e.message);
-      DB.watchdog.fehler(e, "Modul " + k.modul);
+      // Nur diese Kachel ist betroffen – kein Neustart des ganzen Dashboards
+      if (window.console) console.error("[Modul " + k.modul + "]", e);
+      DB.hinweis(k.el, k.def.titel || k.modul, "Anzeigefehler: " + e.message);
     }
   }
 
   function quelleAktualisieren(name) {
     var q = quellen[name];
-    return DB.mitCache(name, q.laden).then(function (erg) {
+    return DB.mitCache(name, q.laden, q.pruefen).then(function (erg) {
       q.ergebnis = erg;
     }).catch(function (e) {
       q.ergebnis = null;
@@ -96,11 +102,11 @@
         kel.style.gridArea = kd.bereich;
         el.appendChild(kel);
         var def = DB.module[kd.modul];
-        if (!def) { DB.hinweis(kel, kd.modul, "Modul nicht gefunden (modules/" + kd.modul + ".js)."); return; }
+        if (!def) { DB.hinweis(kel, kd.modul, "Modul fehlt oder ist fehlerhaft (modules/" + kd.modul + ".js)."); return; }
         var k = { el: kel, modul: kd.modul, def: def, kachel: kd, quelle: null, letzterTakt: 0 };
         if (def.quelle) {
           var q = def.quelle(cfg, (cfg.module && cfg.module[kd.modul]) || {});
-          if (!quellen[q.schluessel]) quellen[q.schluessel] = { laden: q.laden, sekunden: q.sekunden || 300, kacheln: [], ergebnis: null };
+          if (!quellen[q.schluessel]) quellen[q.schluessel] = { laden: q.laden, pruefen: q.pruefen, sekunden: q.sekunden || 300, kacheln: [], ergebnis: null };
           quellen[q.schluessel].kacheln.push(k);
           k.quelle = q.schluessel;
         }
@@ -151,7 +157,7 @@
       fussMeldung = DB.h("span", { class: "fuss-meldung" }));
     buehne.appendChild(fuss);
 
-    DB.mitCache("config", function () { return DB.holeJSON("config.json", 8000); })
+    DB.mitCache("config", function () { return DB.holeJSON("config.json", 8000); }, function (c) { return c && Array.isArray(c.seiten); })
       .then(function (erg) {
         cfg = erg.daten;
         cfg.rotation = cfg.rotation || { sekunden: 30 };
@@ -166,6 +172,7 @@
       })
       .then(function () {
         aufbauen();
+        if (!seiten.length) DB.melde("config.json enthält keine Seiten", true);
         seiteZeigen(0);
         Object.keys(quellen).forEach(function (name) {
           var q = quellen[name];

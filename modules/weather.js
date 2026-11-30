@@ -40,7 +40,8 @@
         "&current=temperature_2m,weather_code,is_day,wind_speed_10m" +
         "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
         "&timezone=" + encodeURIComponent(cfg.zeitzone || "Europe/Berlin") + "&forecast_days=7";
-      return { schluessel: "wetter", sekunden: (mcfg.aktualisierungMinuten || 15) * 60, laden: function () { return DB.holeJSON(url); } };
+      return { schluessel: "wetter", sekunden: (mcfg.aktualisierungMinuten || 15) * 60, laden: function () { return DB.holeJSON(url); },
+        pruefen: function (d) { return !!(d && d.current && d.daily && Array.isArray(d.daily.time) && d.daily.time.length && Array.isArray(d.daily.temperature_2m_max)); } };
     },
     zeichne: function (el, d, kachel, ctx) {
       DB.leeren(el);

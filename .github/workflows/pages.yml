@@ -31,6 +31,7 @@ jobs:
           mkdir _site
           cp index.html setup.html config.json sw.js manifest.webmanifest _site/
           cp -r core modules styles assets _site/
+          rm -f _site/assets/fonts/fraunces.woff2 _site/assets/fonts/LICENSE-fraunces.txt   # nur für Mockups
           mkdir -p _site/data/demo
           cp data/finnish.json data/budget.beispiel.json _site/data/
           cp data/demo/demo.json _site/data/demo/

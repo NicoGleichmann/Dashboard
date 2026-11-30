@@ -75,6 +75,21 @@
   };
   DB.prozent = function (n) { return isFinite(n) ? Math.round(n) + " %" : "–"; };
 
+  /**
+   * Entfernt so lange Einträge am Ende einer Liste, bis sie oberhalb von `grenze` (px, Bildschirmkoordinate) endet,
+   * und hängt dann „+N weitere“ an. `gesamt` = Anzahl aller Einträge (auch der nie angezeigten).
+   */
+  DB.einpassen = function (liste, grenze, gesamt, klasse) {
+    var unten = function () { return liste.getBoundingClientRect().bottom; };
+    if (unten() <= grenze + 0.5 && liste.children.length >= gesamt) return;
+    var mehr = DB.h(liste.tagName === "UL" ? "li" : "div", { class: klasse || "mehr" });
+    liste.appendChild(mehr);
+    var setze = function () { mehr.textContent = "+" + (gesamt - (liste.children.length - 1)) + " weitere"; };
+    setze();
+    while (liste.children.length > 1 && unten() > grenze + 0.5) { liste.removeChild(mehr.previousElementSibling || mehr); if (!mehr.parentNode) break; setze(); }
+    if (liste.children.length - 1 >= gesamt) liste.removeChild(mehr);
+  };
+
   /** Kachel-Gerüst: Überschrift + Inhalt */
   DB.kopf = function (text, rechts) {
     return DB.h("div", { class: "k-kopf" }, DB.h("span", { class: "k-titel" }, text), rechts ? DB.h("span", { class: "k-rechts" }, rechts) : null);

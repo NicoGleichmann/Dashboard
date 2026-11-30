@@ -13,7 +13,7 @@
     takt: 60,
     quelle: function (cfg) { return DB.bruecke.quelle(cfg); },
     zeichne: function (el, daten, kachel) {
-      if (!daten || daten.nichtEingerichtet) return DB.hinweis(el, "Termine", "Noch nicht verbunden. Einrichtung über setup.html (Taste E).");
+      if (!daten || daten.nichtEingerichtet) return DB.hinweis(el, "Termine", kachel.ansicht === "woche" ? "Noch nicht verbunden. Einrichtung über setup.html (Taste E)." : "Nicht verbunden – Taste E");
       if (daten.fehler && daten.fehler.kalender && !daten.kalender) return DB.hinweis(el, "Termine", "Kalender-Fehler: " + daten.fehler.kalender);
       var jetzt = new Date(), alle = termine(daten);
       DB.leeren(el);
@@ -26,18 +26,21 @@
           var amTag = alle.filter(function (e) { return e.start < ende && (e.ende || e.start) > tag && !(e.ganztag && e.ende && e.ende <= tag); });
           var spalte = DB.h("div", { class: "kw-spalte" + (i === 0 ? " heute" : "") },
             DB.h("div", { class: "kw-kopf" }, (i === 0 ? "Heute" : DB.WT_KURZ[tag.getDay()]) + " " + tag.getDate() + "."));
-          var max = 5;
-          amTag.slice(0, amTag.length > max ? max - 1 : max).forEach(function (e) {
-            spalte.appendChild(DB.h("div", { class: "kw-termin" },
+          var termineEl = DB.h("div", { class: "kw-termine" });
+          amTag.forEach(function (e) {
+            termineEl.appendChild(DB.h("div", { class: "kw-termin" },
               DB.h("div", { class: "kw-zeit" }, e.ganztag ? "ganztags" : DB.uhrzeit(e.start)),
               DB.h("div", { class: "kw-titel" }, e.titel)));
           });
-          if (amTag.length > max) spalte.appendChild(DB.h("div", { class: "kw-mehr" }, "+" + (amTag.length - max + 1) + " weitere"));
-          if (!amTag.length) spalte.appendChild(DB.h("div", { class: "kw-leer" }, "frei"));
+          if (!amTag.length) termineEl.appendChild(DB.h("div", { class: "kw-leer" }, "frei"));
+          termineEl._anzahl = amTag.length;
+          spalte.appendChild(termineEl);
           raster.appendChild(spalte);
         }
         el.appendChild(DB.kopf("Diese Woche", "Google Kalender"));
         el.appendChild(raster);
+        var grenze = el.getBoundingClientRect().bottom - (parseFloat(getComputedStyle(el).paddingBottom) || 0);
+        raster.querySelectorAll(".kw-termine").forEach(function (t) { if (t._anzahl) DB.einpassen(t, grenze, t._anzahl, "kw-mehr"); });
         return;
       }
 

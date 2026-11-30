@@ -3,7 +3,8 @@ DB.modul("finnish", {
   titel: "Finnisch",
   takt: 300,
   quelle: function (cfg, mcfg) {
-    return { schluessel: "finnisch", sekunden: 86400, laden: function () { return DB.holeJSON(mcfg.quelle || "data/finnish.json"); } };
+    return { schluessel: "finnisch", sekunden: 86400, laden: function () { return DB.holeJSON(mcfg.quelle || "data/finnish.json"); },
+      pruefen: function (l) { return Array.isArray(l) && l.length > 0 && typeof l[0].fi === "string"; } };
   },
   zeichne: function (el, liste) {
     if (!liste || !liste.length) return DB.hinweis(el, "Finnisch", "Wortliste leer.");

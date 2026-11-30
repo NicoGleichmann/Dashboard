@@ -128,6 +128,7 @@ Der Workflow `.github/workflows/pages.yml` veröffentlicht bei jedem Push nur di
 python3 -m http.server 8080 &
 node tools/check.js          # Lesbarkeit: alle Texte ≥ 28 px bei 1920×1080, nichts ragt aus Kachel/Rand (auch 1280×720, 1440×900)
 node tools/test-betrieb.js   # Service Worker, Offline-Start mit Zwischenspeicher, Offline-Hinweis, Watchdog-Neuladen, Seitenwechsel
+node tools/test-robustheit.js # kaputte Antworten, defekte Module, Schleifenschutz, überfüllte Listen
 bash tools/secret-check.sh   # keine Secrets im Repo
 ```
 (Die Tests brauchen Node und Playwright mit Chromium.)
@@ -142,5 +143,8 @@ bash tools/secret-check.sh   # keine Secrets im Repo
 - **Notion-API:** Es wird die Version `2022-06-28` verwendet. Datenbanken mit mehreren Datenquellen (neue Notion-Funktion) werden damit eventuell nicht vollständig gelesen.
 - **Ältere Smart-TV-Browser** (vor ca. 2018) können am modernen JavaScript (`Promise`, `fetch`, CSS `min()`/`clamp()`) scheitern.
 - **Ersteinrichtung pro Gerät:** URL und Token müssen auf jedem Gerät einmal eingegeben werden. Auf dem TV hilft der *Einrichtungslink* (enthält das Token, nur privat weitergeben).
+- **Zeitzone:** Uhr, Datum und nächtliches Neuladen richten sich nach der **Uhrzeit des Geräts**. `config.zeitzone` gilt nur für die Wetterabfrage. Am Gerät also die Zeitzone Europe/Berlin einstellen.
+- **Token in der Adresse:** Das Token geht als URL-Parameter an Google (Apps Script kann bei einfachen Abrufen keine eigenen Header lesen). Es kann daher in Googles Server-Protokollen stehen; andere sehen es nicht (HTTPS).
+- **Neue Module offline:** Was nicht in der Liste von `sw.js` steht, ist erst nach dem ersten Online-Abruf offline verfügbar.
 - Das **Abi-Datum** (03.05.2027) ist eine Annahme und muss in `config.json` angepasst werden.
 - Das Monatsbudget bezieht sich auf den Monat des Feldes `stand` in `budget.json`. Ist die Datei veraltet, zeigt die Geld-Seite den alten Monat.

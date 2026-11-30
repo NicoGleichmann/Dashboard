@@ -77,9 +77,10 @@
       var v = kachel.ansicht || "uebrig";
       DB.leeren(el);
       if (!b) {
-        if (v === "kontostand" || v === "uebrig" || v === "verlauf")
-          return DB.hinweis(el, "Budget", "Noch keine Budgetdaten. budget.json in Google Drive ablegen oder über setup.html importieren.");
-        return DB.hinweis(el, "Budget", "–");
+        var TITEL = { kontostand: "Kontostand", einnahmen: "Einnahmen", ausgaben: "Ausgaben", sparquote: "Sparquote", uebrig: "Budget",
+          verlauf: "Kontoverlauf", kategorien: "Kategorien", sparziele: "Sparziele", buchungen: "Letzte Buchungen" };
+        return DB.hinweis(el, TITEL[v] || "Budget", v === "verlauf" ? "Noch keine Budgetdaten. budget.json in Google Drive ablegen oder über setup.html (Taste E) importieren." :
+          v === "uebrig" || v === "kontostand" ? "Keine Daten – Taste E" : "–");
       }
       var a = auswerten(b);
       switch (v) {

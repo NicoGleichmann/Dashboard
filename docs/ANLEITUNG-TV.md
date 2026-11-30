@@ -30,5 +30,6 @@ Bildschirmschoner abschalten: `sudo raspi-config` → *Display Options* → *Scr
 
 ## Bedienung
 - **→ / ←** Seite wechseln · **Leertaste** Rotation anhalten · **E** Einrichtung
-- Unten links steht ein dezenter Status, z. B. „Offline · Stand 14:36“ oder „Private Daten: setup.html“.
-- Bei Fehlern lädt sich das Dashboard selbst neu (höchstens 4-mal pro Stunde) und zusätzlich jede Nacht um 03:30.
+- Unten links steht ein dezenter Status, z. B. „Offline · Stand 14:36“, „Nicht erreichbar: Wetter · Stand 14:36“ oder „Private Daten: setup.html“. Kacheln mit altem Stand zeigen oben rechts „Stand 14:36“.
+- Bei Fehlern lädt sich das Dashboard selbst neu (höchstens 4-mal pro Stunde) und zusätzlich jede Nacht um 03:30. Ein Fehler in einem einzelnen Modul betrifft nur dessen Kachel.
+- Die Uhrzeit kommt vom Gerät: Zeitzone dort auf Deutschland/Berlin stellen.

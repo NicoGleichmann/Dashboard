@@ -17,7 +17,8 @@
     loeschen: function () { DB.speicher.entfernen(KEY); },
     /** Gemeinsame Datenquelle für alle Brücken-Module (eine Anfrage für Kalender, Aufgaben, Budget) */
     quelle: function (cfg) {
-      return { schluessel: demoModus() ? "bruecke-demo" : "bruecke", sekunden: (cfg.bruecke && cfg.bruecke.aktualisierungSekunden) || 60, laden: DB.bruecke.laden };
+      return { schluessel: demoModus() ? "bruecke-demo" : "bruecke", sekunden: (cfg.bruecke && cfg.bruecke.aktualisierungSekunden) || 60, laden: DB.bruecke.laden,
+        pruefen: function (r) { return !!r && (r.nichtEingerichtet === true || (r.ok === true && typeof r === "object")); } };
     },
     eingerichtet: function () { var e = einstellungen(); return demoModus() || !!(e.url && e.token); },
 
