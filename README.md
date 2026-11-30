@@ -104,6 +104,8 @@ Nach Änderungen am Script: *Bereitstellungen verwalten* → Stift → *Version:
 **Aktualisierung:** Das Dashboard fragt die Brücke alle 60 s ab. Was du in Notion abhakst oder im Kalender einträgst, erscheint also spätestens nach etwa einer Minute.
 
 ### Budget pflegen
+Format: `data/budget.beispiel.json`. Wichtige Felder: `stand` (bestimmt den angezeigten Monat), `monatsbudget`, `konto.titel` (z. B. „Gesamtvermögen“), `konto.zusatz` (Text unter dem Betrag), `konto.verlauf` (Punkte mit `monat` oder `datum`), `buchungen` (positiv = Einnahme, negativ = Ausgabe; interne Umbuchungen weglassen), `sparziele` (`ist`/`ziel`).
+
 Du nennst mir die Änderungen, ich erzeuge dir eine neue `budget.json`. Die lädst du in Google Drive über die alte Datei: *Rechtsklick → Dateiinformationen → Versionen verwalten → Neue Version hochladen*. So bleibt die Datei-ID gleich. Ohne Brücke geht es auch über `setup.html` → *Budget-Datei lokal importieren*; die Daten liegen dann nur auf diesem einen Gerät.
 
 ## Datenschutz und Sicherheit

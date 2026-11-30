@@ -3,6 +3,11 @@
    ersatzweise eine lokal in setup.html importierte Datei. Format: siehe data/budget.beispiel.json.
    Ansichten: kontostand, einnahmen, ausgaben, sparquote, uebrig, verlauf, kategorien, sparziele, buchungen */
 (function () {
+  /** Beschriftung eines Verlaufspunkts: "Nov" bei {monat}, "21.11." bei {datum} */
+  function punktName(v) {
+    if (v.datum) { var d = DB.parseDatum(v.datum); return d ? d.getDate() + "." + (d.getMonth() + 1) + "." : "?"; }
+    var p = String(v.monat).split("-"); return DB.MON_KURZ[(+p[1] || 1) - 1];
+  }
   function auswerten(b) {
     var stand = DB.parseDatum(b.stand) || new Date();
     var jahr = stand.getFullYear(), monat = stand.getMonth();
@@ -20,6 +25,8 @@
       vormonat: DB.MONATE[(monat + 11) % 12],
       ein: ein, aus: aus, nEin: nEin, nAus: nAus, uebrig: ein - aus,
       quote: ein > 0 ? (ein - aus) / ein * 100 : null,
+      kontoTitel: (b.konto && b.konto.titel) || "Kontostand", kontoZusatz: b.konto && b.konto.zusatz,
+      vergleich: verlauf.length > 1 ? (verlauf[verlauf.length - 2].datum ? "zum " + punktName(verlauf[verlauf.length - 2]) : "zum " + DB.MONATE[((+String(verlauf[verlauf.length - 2].monat).split("-")[1] || 1) - 1)]) : "",
       kontostand: kontostand, aenderung: vorher ? (kontostand - vorher) / Math.abs(vorher) * 100 : null,
       budget: b.monatsbudget ? Number(b.monatsbudget) : null,
       kategorien: Object.keys(kat).map(function (k) { return { name: k, wert: kat[k] }; }).sort(function (a, c) { return c.wert - a.wert; }),
@@ -55,7 +62,7 @@
     var linien = "";
     for (var g = 0; g < 4; g++) { var y = oben + g * (unten - oben) / 3; linien += '<line x1="0" y1="' + y.toFixed(1) + '" x2="' + W + '" y2="' + y.toFixed(1) + '"/>'; }
     var beschr = verlauf.map(function (v, i) {
-      var p = String(v.monat).split("-"); var name = DB.MON_KURZ[(+p[1] || 1) - 1];
+      var name = punktName(v);
       var anker = i === 0 ? "start" : i === verlauf.length - 1 ? "end" : "middle";
       return '<text x="' + pts[i][0].toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anker + '">' + name + "</text>";
     }).join("");
@@ -86,8 +93,9 @@
       switch (v) {
         case "kontostand":
           el.classList.add("bu-karte");
-          wertKachel(el, "Kontostand", DB.euro(a.kontostand), "", a.aenderung == null ? "Stand " + DB.tagLabel(a.stand) :
-            (a.aenderung >= 0 ? "↑ " : "↓ ") + DB.prozent(Math.abs(a.aenderung)) + " zum " + a.vormonat, "akzent");
+          wertKachel(el, a.kontoTitel, DB.euro(a.kontostand), "", a.kontoZusatz ? a.kontoZusatz :
+            a.aenderung == null ? "Stand " + DB.tagLabel(a.stand) :
+            (a.aenderung >= 0 ? "↑ " : "↓ ") + DB.prozent(Math.abs(a.aenderung)) + " " + a.vergleich, "akzent");
           break;
         case "einnahmen":
           wertKachel(el, "Einnahmen " + a.monatKurz, DB.euro(a.ein, true), "plus", a.nEin + (a.nEin === 1 ? " Buchung" : " Buchungen"));
@@ -96,16 +104,16 @@
           wertKachel(el, "Ausgaben " + a.monatKurz, DB.euro(-a.aus, true), "minus", a.budget ? DB.prozent(a.aus / a.budget * 100) + " vom Budget" : a.nAus + " Buchungen");
           break;
         case "sparquote":
-          wertKachel(el, "Sparquote", a.quote == null ? "–" : DB.prozent(a.quote), "", DB.euro(a.uebrig) + " übrig");
+          // Bei mehr Ausgaben als Einnahmen ist eine Prozentzahl wie −521 % sinnlos → klar „negativ“ zeigen
+          if (a.quote != null && a.quote < 0) wertKachel(el, "Sparquote", "negativ", "minus", DB.euro(a.uebrig) + " im " + a.monatName);
+          else wertKachel(el, "Sparquote", a.quote == null ? "–" : DB.prozent(a.quote), "", DB.euro(a.uebrig) + " übrig");
           break;
         case "uebrig":
-          wertKachel(el, "Übrig im " + a.monatName, DB.euro(a.uebrig), "gold", "von " + DB.euro(a.ein) + " Einnahmen");
+          wertKachel(el, a.uebrig < 0 ? "Minus im " + a.monatName : "Übrig im " + a.monatName, DB.euro(a.uebrig), a.uebrig < 0 ? "minus" : "gold",
+            DB.euro(a.ein) + " rein · " + DB.euro(a.aus) + " raus");
           break;
         case "verlauf":
-          el.appendChild(DB.kopf("Kontoverlauf", a.verlauf.length ? (function () {
-            var f = function (m) { var p = String(m).split("-"); return DB.MON_KURZ[(+p[1] || 1) - 1]; };
-            return f(a.verlauf[0].monat) + " – " + f(a.verlauf[a.verlauf.length - 1].monat);
-          })() : ""));
+          el.appendChild(DB.kopf(a.kontoTitel === "Kontostand" ? "Kontoverlauf" : a.kontoTitel, a.verlauf.length ? punktName(a.verlauf[0]) + " – " + punktName(a.verlauf[a.verlauf.length - 1]) : ""));
           if (a.verlauf.length) {
             var feld = DB.h("div", { class: "bu-diagramm-feld" });
             el.appendChild(feld);

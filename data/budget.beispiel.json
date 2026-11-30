@@ -4,21 +4,56 @@
   "waehrung": "EUR",
   "monatsbudget": 1200,
   "konto": {
+    "titel": "Kontostand",
+    "zusatz": "optional: eigener Text unter dem Betrag",
     "stand": 2340,
     "verlauf": [
-      { "monat": "2026-06", "stand": 1620 },
-      { "monat": "2026-07", "stand": 1780 },
-      { "monat": "2026-08", "stand": 1700 },
-      { "monat": "2026-09", "stand": 1950 },
-      { "monat": "2026-10", "stand": 2085 },
-      { "monat": "2026-11", "stand": 2340 }
+      {
+        "monat": "2026-06",
+        "stand": 1620
+      },
+      {
+        "monat": "2026-07",
+        "stand": 1780
+      },
+      {
+        "monat": "2026-08",
+        "stand": 1700
+      },
+      {
+        "monat": "2026-09",
+        "stand": 1950
+      },
+      {
+        "monat": "2026-10",
+        "stand": 2085
+      },
+      {
+        "monat": "2026-11",
+        "stand": 2340
+      }
     ]
   },
   "buchungen": [
-    { "datum": "2026-11-28", "text": "Nebenjob", "betrag": 300, "kategorie": "Einnahmen" },
-    { "datum": "2026-11-27", "text": "REWE", "betrag": -38.4, "kategorie": "Lebensmittel" }
+    {
+      "datum": "2026-11-28",
+      "text": "Nebenjob",
+      "betrag": 300,
+      "kategorie": "Einnahmen"
+    },
+    {
+      "datum": "2026-11-27",
+      "text": "REWE",
+      "betrag": -38.4,
+      "kategorie": "Lebensmittel"
+    }
   ],
   "sparziele": [
-    { "name": "Führerschein", "ist": 1240, "ziel": 2000 }
-  ]
+    {
+      "name": "Führerschein",
+      "ist": 1240,
+      "ziel": 2000
+    }
+  ],
+  "_verlauf_hinweis": "Verlaufspunkte entweder als {\"monat\":\"2026-11\",\"stand\":…} oder als {\"datum\":\"2026-11-21\",\"stand\":…}"
 }

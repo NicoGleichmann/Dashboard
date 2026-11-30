@@ -125,3 +125,6 @@ body {
 
 /* ---- Fuß ---- */
 .ist-offline .fuss-status { color: var(--akzent); }
+/* Beträge nie umbrechen – lieber den Namen kürzen */
+.bu-zeile > span:last-child, .bu-buchungen li > span:last-child { white-space: nowrap; flex: none; }
+.bu-buchungen li > span:first-child { min-width: 0; }
