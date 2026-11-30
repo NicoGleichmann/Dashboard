@@ -1,0 +1,11 @@
+/* Gemeinsame Basis für die statischen Mockups (1920×1080, Fake-Daten) */
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("../assets/fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+body { font-size: 32px; line-height: 1.25; -webkit-font-smoothing: antialiased; }
+/* 5 % Overscan-Rand: 96 px links/rechts, 54 px oben/unten */
+.safe { position: absolute; inset: 54px 96px; }
+.num { font-variant-numeric: tabular-nums; }

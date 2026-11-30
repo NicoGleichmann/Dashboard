@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>B · Bento · Geld</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body { color:#f3eee9; font-family:"Inter",sans-serif;
+  background: radial-gradient(1000px 700px at 90% 0%, rgba(255,120,40,.18), transparent 70%),
+              radial-gradient(800px 700px at 0% 100%, rgba(255,150,60,.08), transparent 70%), #0d0b0a; }
+.grid { position:absolute; inset:0 0 48px 0; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; grid-template-rows:230px 1fr 1fr; gap:24px; }
+.t { background:rgba(255,255,255,.045); border:1.5px solid rgba(255,255,255,.09); border-radius:28px; padding:30px 36px; position:relative; overflow:hidden; }
+.h { font-size:30px; color:#a89d94; font-weight:500; }
+.v { font-size:76px; font-weight:400; margin-top:18px; letter-spacing:-.01em; }
+.s { font-size:30px; margin-top:4px; }
+.pos { color:#7be3a4; } .neg { color:#ff9f7a; } .or { color:#ff9a4d; }
+.card { background: radial-gradient(420px 260px at 110% -10%, rgba(255,122,40,.45), transparent 70%), radial-gradient(300px 200px at -10% 120%, rgba(255,80,20,.25), transparent 70%), rgba(255,255,255,.04); }
+.chart { grid-column:1/3; grid-row:2/4; }
+.chart .legend { position:absolute; right:36px; top:30px; font-size:30px; color:#a89d94; }
+.chart svg { position:absolute; left:36px; right:36px; bottom:30px; }
+.cat { grid-row:2/4; }
+.cat ul { list-style:none; margin-top:16px; }
+.cat li { font-size:32px; padding:11px 0; }
+.cat li div { display:flex; justify-content:space-between; }
+.cat .tr { height:10px; background:rgba(255,255,255,.07); border-radius:5px; margin-top:10px; }
+.cat .tr i { display:block; height:100%; background:#ff8a3d; border-radius:5px; }
+.goal { margin-top:20px; }
+.goal .row { display:flex; justify-content:space-between; font-size:32px; }
+.goal .tr { height:14px; background:rgba(255,255,255,.07); border-radius:7px; margin-top:10px; }
+.goal .tr i { display:block; height:100%; background:linear-gradient(90deg,#ff6a1f,#ffb04d); border-radius:7px; }
+.tx ul { list-style:none; margin-top:12px; }
+.tx li { display:flex; justify-content:space-between; font-size:30px; padding:10px 0; border-bottom:1.5px solid rgba(255,255,255,.06); }
+.pager { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; gap:16px; align-items:center; font-size:28px; color:#7c736c; }
+.pager i { width:14px; height:14px; border-radius:50%; background:#3a332e; } .pager i.on { background:#ff9a4d; width:44px; border-radius:7px; }
+</style></head><body><div class="safe">
+<div class="grid">
+  <div class="t card"><div class="h">Kontostand</div><div class="v num">2.340 €</div><div class="s or num">↑ 12 % zum Oktober</div></div>
+  <div class="t"><div class="h">Einnahmen Nov.</div><div class="v num pos">+1.120 €</div><div class="s" style="color:#a89d94">3 Buchungen</div></div>
+  <div class="t"><div class="h">Ausgaben Nov.</div><div class="v num neg">−865 €</div><div class="s" style="color:#a89d94">72 % vom Budget</div></div>
+  <div class="t"><div class="h">Sparquote</div><div class="v num">23 %</div><div class="s" style="color:#a89d94">255 € übrig</div></div>
+  <div class="t chart">
+    <div class="h">Kontoverlauf</div>
+    <div class="legend">Jun – Nov</div>
+    <svg width="784" height="470" viewBox="0 0 784 470">
+      <defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="rgba(255,255,255,.06)" stroke-width="2"><line x1="0" y1="60" x2="784" y2="60"/><line x1="0" y1="170" x2="784" y2="170"/><line x1="0" y1="280" x2="784" y2="280"/><line x1="0" y1="390" x2="784" y2="390"/></g>
+      <path d="M20 330 C90 310 120 290 165 290 S260 320 310 305 S400 220 455 215 S540 190 600 180 S700 110 764 95 L764 390 L20 390Z" fill="url(#f)"/>
+      <path d="M20 330 C90 310 120 290 165 290 S260 320 310 305 S400 220 455 215 S540 190 600 180 S700 110 764 95" fill="none" stroke="#ff8a3d" stroke-width="5"/>
+      <circle cx="764" cy="95" r="11" fill="#0d0b0a" stroke="#ffb04d" stroke-width="5"/>
+      <g font-family="Inter" font-size="28" fill="#a89d94" text-anchor="middle"><text x="20" y="450">Jun</text><text x="165" y="450">Jul</text><text x="310" y="450">Aug</text><text x="455" y="450">Sep</text><text x="600" y="450">Okt</text><text x="750" y="450">Nov</text></g>
+    </svg>
+  </div>
+  <div class="t cat">
+    <div class="h">Ausgaben nach Kategorie</div>
+    <ul>
+      <li><div><span>Lebensmittel</span><span class="num">210 €</span></div><div class="tr"><i style="width:100%"></i></div></li>
+      <li><div><span>Freizeit</span><span class="num">180 €</span></div><div class="tr"><i style="width:86%"></i></div></li>
+      <li><div><span>Mobilität</span><span class="num">140 €</span></div><div class="tr"><i style="width:67%"></i></div></li>
+      <li><div><span>Kleidung</span><span class="num">120 €</span></div><div class="tr"><i style="width:57%"></i></div></li>
+      <li><div><span>Abos</span><span class="num">45 €</span></div><div class="tr"><i style="width:21%"></i></div></li>
+    </ul>
+  </div>
+  <div class="t">
+    <div class="h">Sparziele</div>
+    <div class="goal"><div class="row"><span>Führerschein</span><span class="num">62 %</span></div><div class="tr"><i style="width:62%"></i></div></div>
+    <div class="goal"><div class="row"><span>Laptop</span><span class="num">35 %</span></div><div class="tr"><i style="width:35%"></i></div></div>
+  </div>
+  <div class="t tx">
+    <div class="h">Letzte Buchungen</div>
+    <ul>
+      <li><span>Nebenjob</span><span class="pos num">+300 €</span></li>
+      <li><span>REWE</span><span class="neg num">−38 €</span></li>
+      <li><span>DB-Ticket</span><span class="neg num">−58 €</span></li>
+    </ul>
+  </div>
+</div>
+<div class="pager"><i></i><i class="on"></i><i></i>&nbsp;Geld</div>
+</div></body></html>

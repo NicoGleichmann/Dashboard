@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>D · Editorial · Geld</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body { background:#151412; color:#ece5d8; font-family:"Inter",sans-serif; }
+.serif { font-family:"Fraunces",serif; }
+.mast { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #ece5d8; padding-bottom:16px; }
+.mast .t { font-size:56px; font-weight:600; }
+.mast .d { font-size:32px; color:#a39c90; }
+.kick { font-size:28px; letter-spacing:.18em; text-transform:uppercase; color:#d9a35b; }
+.main { display:grid; grid-template-columns:1.3fr 1px 1fr; gap:0 56px; margin-top:40px; }
+.rule { background:#3a3732; }
+.head { font-size:64px; font-weight:500; line-height:1.1; margin-top:12px; }
+.head em { color:#d9a35b; font-style:italic; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:36px; border-top:1.5px solid #3a3732; padding-top:24px; }
+.stats .n { font-size:72px; font-weight:400; margin-top:6px; }
+.stats .l { font-size:30px; color:#a39c90; }
+svg { margin-top:30px; }
+.cat { list-style:none; margin-top:16px; }
+.cat li { display:flex; justify-content:space-between; font-size:36px; padding:15px 0; border-bottom:1.5px solid #2c2a26; }
+.cat li span:last-child { color:#c9c1b3; }
+.goal { margin-top:22px; }
+.goal .r { display:flex; justify-content:space-between; font-size:36px; }
+.goal .tr { height:6px; background:#2c2a26; margin-top:12px; } .goal .tr i { display:block; height:100%; background:#d9a35b; }
+.foot { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; font-size:28px; color:#7f786d; border-top:1.5px solid #3a3732; padding-top:14px; }
+</style></head><body><div class="safe">
+  <div class="mast"><span class="t serif">Der Schreibtisch</span><span class="d">Finanzen · November 2026</span></div>
+  <div class="main">
+    <div>
+      <div class="kick">Bilanz</div>
+      <div class="head serif">Kontostand <em class="num">2.340 €</em> – der beste Monat seit Juni.</div>
+      <div class="stats">
+        <div><div class="l">Einnahmen</div><div class="n serif num">1.120 €</div></div>
+        <div><div class="l">Ausgaben</div><div class="n serif num">865 €</div></div>
+        <div><div class="l">Sparquote</div><div class="n serif num">23 %</div></div>
+      </div>
+      <svg width="960" height="330" viewBox="0 0 960 330">
+        <g stroke="#2c2a26" stroke-width="2"><line x1="0" y1="40" x2="960" y2="40"/><line x1="0" y1="150" x2="960" y2="150"/><line x1="0" y1="260" x2="960" y2="260"/></g>
+        <polyline points="20,230 200,195 380,210 560,140 740,110 940,50" fill="none" stroke="#ece5d8" stroke-width="4"/>
+        <g fill="#151412" stroke="#d9a35b" stroke-width="4"><circle cx="20" cy="230" r="8"/><circle cx="200" cy="195" r="8"/><circle cx="380" cy="210" r="8"/><circle cx="560" cy="140" r="8"/><circle cx="740" cy="110" r="8"/><circle cx="940" cy="50" r="10" fill="#d9a35b"/></g>
+        <g font-family="Inter" font-size="28" fill="#a39c90" text-anchor="middle"><text x="20" y="310">Jun</text><text x="200" y="310">Jul</text><text x="380" y="310">Aug</text><text x="560" y="310">Sep</text><text x="740" y="310">Okt</text><text x="930" y="310">Nov</text></g>
+      </svg>
+    </div>
+    <div class="rule"></div>
+    <div>
+      <div class="kick">Wohin das Geld ging</div>
+      <ul class="cat num">
+        <li><span>Lebensmittel</span><span>210 €</span></li>
+        <li><span>Freizeit</span><span>180 €</span></li>
+        <li><span>Mobilität</span><span>140 €</span></li>
+        <li><span>Kleidung</span><span>120 €</span></li>
+      </ul>
+      <div class="kick" style="margin-top:44px">Sparziele</div>
+      <div class="goal"><div class="r serif"><span>Führerschein</span><span class="num">62 %</span></div><div class="tr"><i style="width:62%"></i></div></div>
+      <div class="goal"><div class="r serif"><span>Laptop</span><span class="num">35 %</span></div><div class="tr"><i style="width:35%"></i></div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Seite 2 von 3 · Geld</span><span>Stand der Budgetdatei: 28.11.</span></div>
+</div></body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>B · Bento · Heute</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body { color:#eef1f8; font-family:"Inter",sans-serif;
+  background: radial-gradient(900px 700px at 8% 0%, rgba(56,110,255,.20), transparent 70%),
+              radial-gradient(900px 800px at 100% 100%, rgba(255,120,40,.16), transparent 70%), #060912; }
+.grid { position:absolute; inset:0 0 48px 0; display:grid; grid-template-columns:1fr 1fr 1fr 1fr; grid-template-rows:300px 1fr 1fr; gap:24px; }
+.t { background:rgba(255,255,255,.045); border:1.5px solid rgba(255,255,255,.09); border-radius:28px; padding:30px 36px; position:relative; overflow:hidden; }
+.h { font-size:30px; color:#8f9ab3; font-weight:500; }
+.clock { grid-column:1/3; }
+.clock .time { font-size:170px; font-weight:300; letter-spacing:-.03em; line-height:1; margin-top:14px; }
+.clock .date { position:absolute; right:36px; top:30px; font-size:32px; color:#c7cee0; text-align:right; }
+.clock svg { position:absolute; right:30px; bottom:26px; }
+.wx .temp { font-size:110px; font-weight:300; line-height:1; margin-top:16px; }
+.wx .d { font-size:30px; color:#c7cee0; margin-top:10px; }
+.wx svg { position:absolute; right:30px; top:70px; }
+.cd { display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.cd .ring { position:relative; width:190px; height:190px; }
+.cd .ring b { position:absolute; inset:0; display:grid; place-items:center; font-size:64px; font-weight:400; }
+.cd .h { margin-top:6px; }
+.ev { grid-column:1/3; grid-row:2/4; }
+.ev ul { list-style:none; margin-top:18px; }
+.ev li { display:grid; grid-template-columns:150px 1fr auto; align-items:center; gap:24px; padding:22px 0; border-bottom:1.5px solid rgba(255,255,255,.07); font-size:40px; }
+.ev li .tm { font-size:36px; color:#8fb4ff; }
+.ev li .dot { width:16px; height:16px; border-radius:50%; }
+.ev .sep { font-size:30px; color:#8f9ab3; padding-top:24px; }
+.tasks { grid-row:2/4; }
+.tasks ul { list-style:none; margin-top:20px; }
+.tasks li { display:flex; gap:20px; align-items:center; font-size:34px; padding:12px 0; }
+.chk { width:40px; height:40px; flex:none; border-radius:50%; border:3px solid #56607a; }
+.chk.on { background:#3b7bff; border-color:#3b7bff; display:grid; place-items:center; }
+.tasks li.done span { color:#7d869c; text-decoration:line-through; }
+.tasks .prog { position:absolute; left:36px; right:36px; bottom:34px; font-size:30px; color:#8f9ab3; }
+.tasks .track { height:12px; background:rgba(255,255,255,.08); border-radius:6px; margin-top:12px; }
+.tasks .track i { display:block; height:100%; width:40%; background:linear-gradient(90deg,#3b7bff,#8a5cff); border-radius:6px; }
+.fi .w { font-size:92px; font-weight:600; margin-top:20px; letter-spacing:-.01em; }
+.fi .tr { font-size:34px; color:#c7cee0; margin-top:6px; }
+.money .v { font-size:84px; font-weight:400; margin-top:18px; color:#ffb27a; }
+.money .d { font-size:30px; color:#c7cee0; margin-top:6px; }
+.pager { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:center; gap:16px; align-items:center; font-size:28px; color:#6c7690; }
+.pager i { width:14px; height:14px; border-radius:50%; background:#2b3346; } .pager i.on { background:#8fb4ff; width:44px; border-radius:7px; }
+</style></head><body><div class="safe">
+<div class="grid">
+  <div class="t clock">
+    <div class="h">Guten Tag</div>
+    <div class="time num">14:37</div>
+    <div class="date">Montag<br>30. November</div>
+    <svg width="300" height="70" viewBox="0 0 300 70"><path d="M0 55 C30 48 50 62 80 50 S130 18 160 32 S210 55 235 25 S275 8 300 14" fill="none" stroke="#4d86ff" stroke-width="4" opacity=".8"/></svg>
+  </div>
+  <div class="t wx">
+    <div class="h">Bad Salzungen</div>
+    <div class="temp num">3°</div>
+    <div class="d">Bedeckt · 5° / −1°</div>
+    <svg width="120" height="90" viewBox="0 0 120 90"><circle cx="78" cy="30" r="20" fill="none" stroke="#ffb04d" stroke-width="5"/><path d="M28 78h60a18 18 0 0 0 0-36 26 26 0 0 0-50 6A15 15 0 0 0 28 78z" fill="#0c1222" stroke="#c7cee0" stroke-width="5"/></svg>
+  </div>
+  <div class="t cd">
+    <div class="ring"><svg width="190" height="190" viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/><circle cx="95" cy="95" r="80" fill="none" stroke="url(#g)" stroke-width="14" stroke-linecap="round" stroke-dasharray="502" stroke-dashoffset="150" transform="rotate(-90 95 95)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#3b7bff"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs></svg><b class="num">154</b></div>
+    <div class="h">Tage bis zum Abitur</div>
+  </div>
+  <div class="t ev">
+    <div class="h">Termine · Google Kalender</div>
+    <ul>
+      <li><span class="tm num">16:00</span><span>Mathe-Nachhilfe</span><span class="dot" style="background:#3b7bff"></span></li>
+      <li><span class="tm num">18:30</span><span>Training</span><span class="dot" style="background:#ff8a3d"></span></li>
+      <li class="sep">Morgen</li>
+      <li><span class="tm num">08:00</span><span>Deutsch-Klausur</span><span class="dot" style="background:#ff5c7a"></span></li>
+      <li><span class="tm num">15:30</span><span>Fahrstunde</span><span class="dot" style="background:#3ccf91"></span></li>
+    </ul>
+  </div>
+  <div class="t tasks">
+    <div class="h">Aufgaben · Notion</div>
+    <ul>
+      <li class="done"><i class="chk on"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 11l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none"/></svg></i><span>Bio-Protokoll</span></li>
+      <li class="done"><i class="chk on"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M4 11l5 5 9-10" stroke="#fff" stroke-width="3.5" fill="none"/></svg></i><span>Mails</span></li>
+      <li><i class="chk"></i><span>Mathe S. 112</span></li>
+      <li><i class="chk"></i><span>Ferienjob</span></li>
+      <li><i class="chk"></i><span>Finnisch L7</span></li>
+    </ul>
+    <div class="prog"><span class="num">2 von 5 erledigt</span><div class="track"><i></i></div></div>
+  </div>
+  <div class="t fi">
+    <div class="h">Finnisch · heute</div>
+    <div class="w">sisu</div>
+    <div class="tr">Durchhaltevermögen</div>
+  </div>
+  <div class="t money">
+    <div class="h">Übrig im November</div>
+    <div class="v num">255 €</div>
+    <div class="d">von 1.120 € Einnahmen</div>
+  </div>
+</div>
+<div class="pager"><i class="on"></i><i></i><i></i>&nbsp;Heute</div>
+</div></body></html>

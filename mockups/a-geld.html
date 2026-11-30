@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>A · Minimal · Geld</title>
+<link rel="stylesheet" href="base.css">
+<style>
+body { background:#050506; color:#f2f2f2; font-family:"Inter",sans-serif; }
+.lbl { font-size:30px; color:#7c7c85; text-transform:uppercase; letter-spacing:.12em; }
+.big { font-size:300px; font-weight:200; letter-spacing:-.04em; line-height:1; margin-top:20px; }
+.big span { font-size:150px; color:#7c7c85; }
+.side { position:absolute; right:0; top:0; width:600px; }
+.line { display:flex; justify-content:space-between; font-size:44px; padding:18px 0; border-bottom:2px solid #1c1c20; }
+.pos { color:#7be3a4; } .neg { color:#ff9f7a; }
+.bar { position:absolute; left:0; right:0; bottom:150px; }
+.track { height:22px; background:#1c1c20; border-radius:11px; overflow:hidden; margin-top:20px; }
+.fill { height:100%; width:72%; background:#7fd4ff; border-radius:11px; }
+.barlbl { display:flex; justify-content:space-between; font-size:36px; }
+.goals { position:absolute; left:0; bottom:40px; font-size:36px; color:#b8b8c0; display:flex; gap:80px; }
+.goals b { color:#f2f2f2; font-weight:500; }
+.pager { position:absolute; right:0; bottom:0; font-size:28px; color:#5c5c64; letter-spacing:.1em; }
+</style></head><body><div class="safe">
+  <div class="lbl">Kontostand · Stand 28.11.</div>
+  <div class="big num">2.340 <span>€</span></div>
+  <div class="side">
+    <div class="lbl" style="margin-bottom:12px">November</div>
+    <div class="line"><span>Einnahmen</span><span class="pos num">+1.120 €</span></div>
+    <div class="line"><span>Ausgaben</span><span class="neg num">−865 €</span></div>
+    <div class="line"><span>Übrig</span><span class="num">255 €</span></div>
+  </div>
+  <div class="bar">
+    <div class="barlbl"><span>Monatsbudget 1.200 €</span><span class="num">72 % verbraucht</span></div>
+    <div class="track"><div class="fill"></div></div>
+  </div>
+  <div class="goals"><span><b>Führerschein</b> 62 %</span><span><b>Laptop</b> 35 %</span></div>
+  <div class="pager">○ ● ○ &nbsp;GELD</div>
+</div></body></html>

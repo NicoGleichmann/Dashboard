@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>C · Terminal · Geld</title>
+<link rel="stylesheet" href="base.css">
+<style>
+:root { --c:#00e5ff; --dim:rgba(0,229,255,.55); --line:rgba(0,229,255,.28); }
+body { background:#000; color:var(--c); font-family:"JetBrains Mono",monospace; }
+.prompt { font-size:30px; color:var(--dim); }
+.prompt b { color:var(--c); font-weight:400; }
+.grid { position:absolute; top:70px; left:0; right:0; bottom:60px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto 1fr; gap:36px 40px; }
+.box { border:2px solid var(--line); padding:40px 36px 28px; position:relative; }
+.box > .tt { position:absolute; top:-22px; left:24px; background:#000; padding:0 12px; font-size:30px; color:var(--dim); }
+.bal { font-size:150px; font-weight:300; line-height:1; text-shadow:0 0 24px rgba(0,229,255,.35); }
+.bal span { color:var(--dim); font-size:90px; }
+.kv { font-size:40px; line-height:1.55; }
+.kv .k { color:var(--dim); display:inline-block; width:280px; }
+.pos { color:#3cff9e; } .neg { color:#ff6ad5; } .w { color:#e8fdff; }
+pre { font-family:inherit; font-size:34px; line-height:1.55; color:#e8fdff; }
+pre .b { color:var(--c); } pre .g { color:rgba(0,229,255,.2); } pre .m { color:var(--dim); }
+.status { position:absolute; left:0; right:0; bottom:0; display:flex; justify-content:space-between; font-size:28px; color:var(--dim); border-top:2px solid var(--line); padding-top:14px; }
+.cursor { display:inline-block; width:18px; height:34px; background:var(--c); vertical-align:-4px; margin-left:8px; }
+</style></head><body><div class="safe">
+  <div class="prompt"><b>nico@desk</b>:~$ dashboard --seite geld<span class="cursor"></span></div>
+  <div class="grid">
+    <div class="box"><span class="tt">[ kontostand ]</span>
+      <div class="bal num">2.340<span> €</span></div>
+      <div class="kv" style="margin-top:18px"><span class="k">Δ oktober</span><span class="pos num">+255 €</span></div>
+    </div>
+    <div class="box"><span class="tt">[ november ]</span>
+      <div class="kv">
+        <div><span class="k">einnahmen</span><span class="pos num">+1.120 €</span></div>
+        <div><span class="k">ausgaben</span><span class="neg num">  −865 €</span></div>
+        <div><span class="k">sparquote</span><span class="w num">   23 %</span></div>
+      </div>
+    </div>
+    <div class="box"><span class="tt">[ kategorien ]</span>
+<pre class="num">lebensmittel <span class="b">██████████</span> 210
+freizeit     <span class="b">████████</span><span class="g">██</span> 180
+mobilität    <span class="b">██████</span><span class="g">████</span> 140
+kleidung     <span class="b">█████</span><span class="g">█████</span> 120
+abos         <span class="b">██</span><span class="g">████████</span>  45</pre>
+    </div>
+    <div class="box"><span class="tt">[ sparziele · verlauf ]</span>
+<pre class="num">führerschein <span class="b">██████</span><span class="g">████</span>  62%
+laptop       <span class="b">███</span><span class="g">███████</span>  35%
+<span class="m">── kontoverlauf ──────────</span>
+jun <span class="b">██████</span><span class="g">████</span>  1.620
+aug <span class="b">███████</span><span class="g">███</span>  1.700
+okt <span class="b">████████</span><span class="g">██</span>  2.085
+nov <span class="b">██████████</span>  2.340</pre>
+    </div>
+  </div>
+  <div class="status"><span>budget.json · stand 28.11. 21:04</span><span>seite 2/3</span></div>
+</div></body></html>

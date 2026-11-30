@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Dashboard · Design-Vorschau</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face { font-family:"Inter"; src:url("assets/fonts/inter.woff2") format("woff2"); font-weight:100 900; }
+body { margin:0; background:#0b0b0d; color:#e8e8ec; font-family:"Inter",sans-serif; padding:40px 4vw 80px; }
+h1 { font-weight:500; font-size:28px; margin:0 0 6px; }
+p.note { color:#8a8a94; margin:0 0 40px; font-size:16px; }
+section { margin-bottom:64px; }
+h2 { font-size:22px; font-weight:600; margin:0 0 4px; }
+h2 span { color:#8a8a94; font-weight:400; }
+.pair { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:14px; }
+.frame { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid #26262c; border-radius:8px; background:#000; }
+.frame iframe { position:absolute; top:0; left:0; width:1920px; height:1080px; border:0; transform-origin:0 0; }
+.cap { font-size:14px; color:#8a8a94; margin-top:6px; }
+.cap a { color:#8fb4ff; }
+@media (max-width:900px) { .pair { grid-template-columns:1fr; } }
+</style></head><body>
+<h1>Dashboard – 4 Design-Varianten</h1>
+<p class="note">Statische Mockups mit Fake-Daten, jeweils 1920×1080 (verkleinert dargestellt). Klick auf „Vollbild“ öffnet die Seite in Originalgröße – mit F11 so ansehen, wie es auf dem Fernseher wirkt.</p>
+<div id="list"></div>
+<script>
+const V = [
+  ["a","A · Minimal","riesige Typografie, maximal reduziert"],
+  ["b","B · Bento","Kachel-Raster, Glas-Optik, angelehnt an deine Pinterest-Bilder"],
+  ["c","C · Terminal/Neon","Schwarz + Cyan-Monospace, passend zur Clock Gallery"],
+  ["d","D · Editorial","ruhig, Serifenschrift, warmes Hell auf Dunkel"]
+];
+const list = document.getElementById("list");
+for (const [id, name, desc] of V) {
+  const s = document.createElement("section");
+  s.innerHTML = `<h2>${name} <span>– ${desc}</span></h2><div class="pair">` +
+    ["heute","geld"].map(p => `<div><div class="frame"><iframe src="mockups/${id}-${p}.html" loading="lazy" title="${name} ${p}"></iframe></div>
+      <div class="cap">Seite „${p === "heute" ? "Heute" : "Geld"}“ · <a href="mockups/${id}-${p}.html" target="_blank">Vollbild</a></div></div>`).join("") + `</div>`;
+  list.appendChild(s);
+}
+function fit() { document.querySelectorAll(".frame").forEach(f => { f.querySelector("iframe").style.transform = `scale(${f.clientWidth/1920})`; }); }
+addEventListener("resize", fit); requestAnimationFrame(fit); setTimeout(fit, 300);
+</script>
+</body></html>
