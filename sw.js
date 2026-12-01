@@ -3,7 +3,7 @@
    - Fremde Anfragen (Open-Meteo, Brücke) werden NICHT angefasst; deren letzte Daten
      hält das Dashboard selbst im localStorage vor (core/store.js).
    Nach Änderungen an der Dateiliste VERSION erhöhen. */
-var VERSION = "dashboard-v2";
+var VERSION = "dashboard-v3";
 var DATEIEN = [
   "./", "index.html", "setup.html", "config.json", "manifest.webmanifest",
   "styles/base.css", "styles/theme-bento.css", "styles/setup.css",

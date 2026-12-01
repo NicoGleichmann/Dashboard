@@ -58,7 +58,7 @@
         : { titel: e.titel, start: zeit(e.tag, e.von), ende: zeit(e.tag, e.bis), ganztag: false, farbe: e.farbe };
     });
     var auf = d.aufgaben.map(function (a) {
-      return { titel: a.titel, erledigt: a.erledigt, faellig: a.faelligTag == null ? null : DB.isoDatum(tagPlus(a.faelligTag)), geaendert: new Date().toISOString() };
+      return { titel: a.titel, erledigt: a.erledigt, status: a.status || null, faellig: a.faelligTag == null ? null : DB.isoDatum(tagPlus(a.faelligTag)), geaendert: new Date().toISOString() };
     });
     var b = JSON.parse(JSON.stringify(d.budget));
     var monat = new Date(heute.getFullYear(), heute.getMonth(), 1);

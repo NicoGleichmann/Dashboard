@@ -95,6 +95,9 @@ Google Kalender und Notion lassen sich aus einer reinen Webseite nicht sicher ab
    - `NOTION_TOKEN`: das Secret aus Schritt 1.
    - `NOTION_DATABASE_ID`: die ID aus Schritt 1.
    - optional: `CALENDAR_IDS`, `NOTION_DONE_PROP`, `NOTION_DUE_PROP`, `BUDGET_FILE_ID` (siehe Kopf von `Code.gs`).
+   - Hat die Datenbank **mehrere Datumsspalten**, unbedingt `NOTION_DUE_PROP` setzen (z. B. `Tag`), sonst wird irgendeine genommen. Gleiches gilt für `NOTION_DONE_PROP` (z. B. `Status`) bei mehreren Status- oder Checkbox-Spalten.
+
+**Welche Aufgaben wo erscheinen:** Auf **Heute** stehen Aufgaben, die heute fällig oder überfällig sind, solche mit Status „Heute“ oder „Aktiv“ und heute erledigte (durchgestrichen). „Aktiv“ wird hervorgehoben. Auf **Woche** stehen alle offenen Aufgaben nach Fälligkeit.
 5. Im Editor die Funktion **`test`** ausführen, die Berechtigungen bestätigen (Kalender, Drive, externe Anfragen) und im Protokoll die Antwort prüfen.
 6. *Bereitstellen* → *Neue Bereitstellung* → Typ **Web-App** → *Ausführen als*: **Ich**, *Zugriff*: **Jeder** → die URL (`…/exec`) kopieren.
 7. Im Dashboard **E** drücken oder `setup.html` öffnen → URL und Token eintragen → *Speichern* → *Verbindung testen*.

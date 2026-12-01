@@ -1,45 +1,196 @@
 {
   "_hinweis": "Erfundene Demo-Daten (öffentlich). Aufruf: index.html?demo – Tage relativ zu heute.",
   "kalender": [
-    { "titel": "Mathe-Nachhilfe", "tag": 0, "von": "16:00", "bis": "17:00", "farbe": "#ff8a3d" },
-    { "titel": "Training", "tag": 0, "von": "18:30", "bis": "20:00", "farbe": "#ffb04d" },
-    { "titel": "Deutsch-Klausur", "tag": 1, "von": "08:00", "bis": "09:30", "farbe": "#ff5c5c" },
-    { "titel": "Fahrstunde", "tag": 1, "von": "15:30", "bis": "16:30", "farbe": "#7be3a4" },
-    { "titel": "Bio-Referat", "tag": 2, "von": "10:00", "bis": "11:00" },
-    { "titel": "Kino mit Jonas", "tag": 3, "von": "19:00", "bis": "21:30" },
-    { "titel": "Ferienjob-Gespräch", "tag": 4, "von": "14:00", "bis": "15:00" },
-    { "titel": "Familienfeier", "tag": 5, "ganztag": true },
-    { "titel": "Finnisch-Kurs", "tag": 6, "von": "17:00", "bis": "18:30" }
+    {
+      "titel": "Mathe-Nachhilfe",
+      "tag": 0,
+      "von": "16:00",
+      "bis": "17:00",
+      "farbe": "#ff8a3d"
+    },
+    {
+      "titel": "Training",
+      "tag": 0,
+      "von": "18:30",
+      "bis": "20:00",
+      "farbe": "#ffb04d"
+    },
+    {
+      "titel": "Deutsch-Klausur",
+      "tag": 1,
+      "von": "08:00",
+      "bis": "09:30",
+      "farbe": "#ff5c5c"
+    },
+    {
+      "titel": "Fahrstunde",
+      "tag": 1,
+      "von": "15:30",
+      "bis": "16:30",
+      "farbe": "#7be3a4"
+    },
+    {
+      "titel": "Bio-Referat",
+      "tag": 2,
+      "von": "10:00",
+      "bis": "11:00"
+    },
+    {
+      "titel": "Kino mit Jonas",
+      "tag": 3,
+      "von": "19:00",
+      "bis": "21:30"
+    },
+    {
+      "titel": "Ferienjob-Gespräch",
+      "tag": 4,
+      "von": "14:00",
+      "bis": "15:00"
+    },
+    {
+      "titel": "Familienfeier",
+      "tag": 5,
+      "ganztag": true
+    },
+    {
+      "titel": "Finnisch-Kurs",
+      "tag": 6,
+      "von": "17:00",
+      "bis": "18:30"
+    }
   ],
   "aufgaben": [
-    { "titel": "Bio-Protokoll", "erledigt": true, "faelligTag": 0 },
-    { "titel": "Mails beantworten", "erledigt": true, "faelligTag": 0 },
-    { "titel": "Mathe S. 112", "erledigt": false, "faelligTag": 0 },
-    { "titel": "Bewerbung Ferienjob", "erledigt": false, "faelligTag": 2 },
-    { "titel": "Finnisch Lektion 7", "erledigt": false, "faelligTag": null },
-    { "titel": "Referat-Folien", "erledigt": false, "faelligTag": -1 }
+    {
+      "titel": "Bio-Protokoll",
+      "erledigt": true,
+      "faelligTag": 0
+    },
+    {
+      "titel": "Mails beantworten",
+      "erledigt": true,
+      "faelligTag": 0
+    },
+    {
+      "titel": "Mathe S. 112",
+      "erledigt": false,
+      "faelligTag": 0,
+      "status": "Aktiv"
+    },
+    {
+      "titel": "Bewerbung Ferienjob",
+      "erledigt": false,
+      "faelligTag": 2
+    },
+    {
+      "titel": "Finnisch Lektion 7",
+      "erledigt": false,
+      "faelligTag": null
+    },
+    {
+      "titel": "Referat-Folien",
+      "erledigt": false,
+      "faelligTag": -1
+    }
   ],
   "budget": {
     "waehrung": "EUR",
     "monatsbudget": 1200,
-    "konto": { "stand": 2340, "verlauf": [1620, 1780, 1700, 1950, 2085, 2340] },
+    "konto": {
+      "stand": 2340,
+      "verlauf": [
+        1620,
+        1780,
+        1700,
+        1950,
+        2085,
+        2340
+      ]
+    },
     "buchungen": [
-      { "tag": 1, "text": "Nebenjob", "betrag": 520, "kategorie": "Einnahmen" },
-      { "tag": 3, "text": "Taschengeld", "betrag": 300, "kategorie": "Einnahmen" },
-      { "tag": 28, "text": "Nebenjob", "betrag": 300, "kategorie": "Einnahmen" },
-      { "tag": 4, "text": "REWE", "betrag": -172, "kategorie": "Lebensmittel" },
-      { "tag": 27, "text": "REWE", "betrag": -38, "kategorie": "Lebensmittel" },
-      { "tag": 12, "text": "Konzert", "betrag": -180, "kategorie": "Freizeit" },
-      { "tag": 5, "text": "Deutschlandticket", "betrag": -82, "kategorie": "Mobilität" },
-      { "tag": 25, "text": "DB-Ticket", "betrag": -58, "kategorie": "Mobilität" },
-      { "tag": 18, "text": "Winterjacke", "betrag": -120, "kategorie": "Kleidung" },
-      { "tag": 2, "text": "Spotify", "betrag": -11, "kategorie": "Abos" },
-      { "tag": 2, "text": "Handyvertrag", "betrag": -34, "kategorie": "Abos" },
-      { "tag": 20, "text": "Geschenk", "betrag": -170, "kategorie": "Sonstiges" }
+      {
+        "tag": 1,
+        "text": "Nebenjob",
+        "betrag": 520,
+        "kategorie": "Einnahmen"
+      },
+      {
+        "tag": 3,
+        "text": "Taschengeld",
+        "betrag": 300,
+        "kategorie": "Einnahmen"
+      },
+      {
+        "tag": 28,
+        "text": "Nebenjob",
+        "betrag": 300,
+        "kategorie": "Einnahmen"
+      },
+      {
+        "tag": 4,
+        "text": "REWE",
+        "betrag": -172,
+        "kategorie": "Lebensmittel"
+      },
+      {
+        "tag": 27,
+        "text": "REWE",
+        "betrag": -38,
+        "kategorie": "Lebensmittel"
+      },
+      {
+        "tag": 12,
+        "text": "Konzert",
+        "betrag": -180,
+        "kategorie": "Freizeit"
+      },
+      {
+        "tag": 5,
+        "text": "Deutschlandticket",
+        "betrag": -82,
+        "kategorie": "Mobilität"
+      },
+      {
+        "tag": 25,
+        "text": "DB-Ticket",
+        "betrag": -58,
+        "kategorie": "Mobilität"
+      },
+      {
+        "tag": 18,
+        "text": "Winterjacke",
+        "betrag": -120,
+        "kategorie": "Kleidung"
+      },
+      {
+        "tag": 2,
+        "text": "Spotify",
+        "betrag": -11,
+        "kategorie": "Abos"
+      },
+      {
+        "tag": 2,
+        "text": "Handyvertrag",
+        "betrag": -34,
+        "kategorie": "Abos"
+      },
+      {
+        "tag": 20,
+        "text": "Geschenk",
+        "betrag": -170,
+        "kategorie": "Sonstiges"
+      }
     ],
     "sparziele": [
-      { "name": "Führerschein", "ist": 1240, "ziel": 2000 },
-      { "name": "Laptop", "ist": 420, "ziel": 1200 }
+      {
+        "name": "Führerschein",
+        "ist": 1240,
+        "ziel": 2000
+      },
+      {
+        "name": "Laptop",
+        "ist": 420,
+        "ziel": 1200
+      }
     ]
   }
 }

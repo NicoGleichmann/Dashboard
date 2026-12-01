@@ -65,7 +65,7 @@ const bereit = p => p.waitForFunction(() => window.DB && DB.bereit, null, { time
     await p.route("**/data/demo/demo.json", async r => {
       const d = await (await r.fetch()).json();
       for (let i = 0; i < 6; i++) d.kalender.push({ titel: "Sehr langer Terminname Nummer " + i, tag: 2, von: "1" + i + ":00", bis: "1" + i + ":30" });
-      for (let i = 0; i < 6; i++) d.aufgaben.push({ titel: "Eine ziemlich lange Aufgabe mit Beschreibung " + i, erledigt: false, faelligTag: i });
+      for (let i = 0; i < 6; i++) d.aufgaben.push({ titel: "Eine ziemlich lange Aufgabe mit Beschreibung " + i, erledigt: false, faelligTag: i % 2 ? 0 : 3 });
       r.fulfill({ contentType: "application/json", body: JSON.stringify(d) });
     });
     await p.goto(base + "/index.html?demo", { waitUntil: "networkidle" }); await bereit(p); await p.waitForTimeout(1500);

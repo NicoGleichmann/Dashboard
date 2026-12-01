@@ -10,7 +10,7 @@
     zeichne: function (el, daten, kachel) {
       if (!daten || daten.nichtEingerichtet) return DB.hinweis(el, "Aufgaben", "Nicht verbunden – Taste E");
       if (daten.fehler && daten.fehler.aufgaben && !daten.aufgaben) return DB.hinweis(el, "Aufgaben", "Notion-Fehler: " + daten.fehler.aufgaben);
-      var alle = (daten.aufgaben || []).map(function (a) { return { titel: a.titel || "(ohne Titel)", erledigt: !!a.erledigt, faellig: DB.parseDatum(a.faellig) }; });
+      var alle = (daten.aufgaben || []).map(function (a) { return { titel: a.titel || "(ohne Titel)", erledigt: !!a.erledigt, faellig: DB.parseDatum(a.faellig), status: a.status || "" }; });
       var heute = DB.tagesbeginn(new Date());
       DB.leeren(el);
 
@@ -33,6 +33,14 @@
         return;
       }
 
+      // Heute-Ansicht wie in Notion „☀️ Heute“: fällig heute oder überfällig, Status „Heute“/„Aktiv“, oder heute erledigt.
+      // Künftige und undatierte Aufgaben stehen auf der Woche-Seite. Hat keine Aufgabe ein Datum, wird alles gezeigt.
+      if (alle.some(function (a) { return a.faellig; })) {
+        alle = alle.filter(function (a) {
+          if (a.erledigt) return !a.faellig || a.faellig <= heute;
+          return (a.faellig && a.faellig <= heute) || /^(heute|aktiv)$/i.test(a.status);
+        });
+      }
       var fertig = alle.filter(function (a) { return a.erledigt; }).length;
       // Reihenfolge der Quelle beibehalten (Abhaken bleibt an seinem Platz); Erledigte nur entfernen, wenn Platz fehlt
       if (alle.length > 5) alle = alle.filter(function (a) { return !a.erledigt; }).concat(alle.filter(function (a) { return a.erledigt; }));
@@ -41,7 +49,7 @@
       alle.forEach(function (a) {
         var chk = DB.h("i", { class: "auf-chk" + (a.erledigt ? " an" : "") });
         if (a.erledigt) chk.appendChild(DB.svg(HAKEN));
-        liste.appendChild(DB.h("li", { class: a.erledigt ? "erledigt" : "" }, chk, DB.h("span", { class: "auf-titel" }, a.titel)));
+        liste.appendChild(DB.h("li", { class: a.erledigt ? "erledigt" : /^aktiv$/i.test(a.status) ? "aktiv" : "" }, chk, DB.h("span", { class: "auf-titel" }, a.titel)));
       });
       if (!alle.length) liste.appendChild(DB.h("li", { class: "auf-mehr" }, "Keine Aufgaben für heute."));
       el.appendChild(liste);

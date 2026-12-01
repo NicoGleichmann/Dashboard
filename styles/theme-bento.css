@@ -128,3 +128,6 @@ body {
 /* Beträge nie umbrechen – lieber den Namen kürzen */
 .bu-zeile > span:last-child, .bu-buchungen li > span:last-child { white-space: nowrap; flex: none; }
 .bu-buchungen li > span:first-child { min-width: 0; }
+/* Aufgabe mit Notion-Status „Aktiv“ (läuft gerade) */
+.auf-liste li.aktiv .auf-chk { border-color: var(--akzent); box-shadow: 0 0 0 .25rem rgba(255, 154, 77, .18); }
+.auf-liste li.aktiv .auf-titel { color: var(--gold-hell); }
